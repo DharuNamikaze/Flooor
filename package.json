@@ -1,0 +1,22 @@
+{
+  "name": "floorshock",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node test/sim.mjs",
+    "test:more": "node test/deaths.mjs && node test/deaths-hard.mjs && node test/still.mjs && node test/again.mjs && node test/face.mjs && node test/physique.mjs && node test/travel.mjs && node test/firstperson.mjs && node test/doublejump.mjs && node test/emotes.mjs && node test/climb.mjs && node test/zones.mjs && node test/limp.mjs && node test/gore.mjs && node test/inside.mjs"
+  },
+  "dependencies": {
+    "@fontsource/saira-extra-condensed": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

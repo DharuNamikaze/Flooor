@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Floorshock</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%230a0c0c' d='M0 0h16v16H0z'/%3E%3Cpath fill='%232aff7a' d='M2 2h5v5H2zM9 9h5v5H9z'/%3E%3Cpath fill='%23ff2f26' d='M9 2h5v5H9zM2 9h5v5H2z'/%3E%3C/svg%3E">
+<meta name="description" content="Floorshock is a 3D arcade game on a glowing LED tile floor. You sprint to green pads, jump over racing red blocks, blades, shockwaves and snakes, and fight two bosses that live on the LED wall. Ten campaign floors, endless mode, versus against bots and two-player co-op on one keyboard. Dark room, bright tiles, loud techno.">
+<meta property="og:title" content="Floorshock">
+<meta property="og:description" content="Red burns, green pays, never stop moving. A 3D arcade game on a glowing LED floor.">
+<meta name="theme-color" content="#0a0c0c">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body class="loading">
+<canvas id="view" aria-label="Game view"></canvas>
+<h1 class="sr">Floorshock</h1>
+<p id="load">Warming up the tiles</p>
+
+<div id="hud" hidden>
+  <div id="hl"><div id="hearts" aria-label="Hearts"></div><div id="goal"></div></div>
+  <div id="hc"><div id="clock"></div><div id="boss" hidden><b></b><i><u></u></i></div></div>
+  <div id="hr"><ol id="table"></ol></div>
+  <div id="energy"></div>
+  <div id="call" aria-live="polite"><b></b><span></span></div>
+  <div id="pops"></div>
+  <button id="pausebtn" aria-label="Pause"><i></i><i></i></button>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button id="t-power">Overdrive</button><button id="t-dash">Dash</button><button id="t-jump">Jump</button>
+</div>
+
+<main id="menu" class="panel" data-page="title" hidden>
+  <section id="p-title"><button id="m-start"><span>Press start</span></button><p class="warn">This game flashes. If flashing lights affect you, turn on Less flashing in the options first. Endless shows blood, which can be turned off there too.</p></section>
+  <section id="p-main" class="list" hidden>
+    <button id="m-campaign">Campaign</button><button id="m-endless">Endless</button><button id="m-versus">Versus</button>
+    <button id="m-players">Players <b>1</b></button><button id="m-options">Options</button><button id="m-controls">Controls</button>
+  </section>
+  <section id="p-tower" hidden><h2>Choose a floor</h2><div id="floors"></div><button class="back">Back</button></section>
+  <section id="p-options" hidden><h2>Options</h2>
+    <label class="row" for="s-music"><span>Music</span><input id="s-music" type="range" min="0" max="1" step="0.1"></label>
+    <label class="row" for="s-sfx" data-about="Hits, steps, rain, thunder and lava."><span>Effects</span><input id="s-sfx" type="range" min="0" max="1" step="0.1"></label>
+    <label class="row" for="s-rumble" data-about="How strongly the controller shakes."><span>Vibration</span><input id="s-rumble" type="range" min="0" max="1" step="0.1"></label>
+    <label class="row" for="s-look" data-about="How fast the view turns in first person."><span>Look speed</span><input id="s-look" type="range" min="0.4" max="2" step="0.1"></label>
+    <label class="row" for="s-easy" data-about="In first person, running sideways also turns the view."><span>Easy turning</span><input id="s-easy" type="checkbox"></label>
+    <label class="row" for="s-calm" data-about="No bright flashes, no lightning, hardly any camera shake."><span>Less flashing</span><input id="s-calm" type="checkbox"></label>
+    <label class="row" for="s-blood" data-about="Only in Endless: blood when you are hit and in the death scenes."><span>Blood</span><input id="s-blood" type="checkbox"></label>
+    <button id="m-quality" class="row" data-about="Auto lowers the sharpness when the computer cannot keep up."><span>Graphics</span><b>Auto</b></button>
+    <button class="back">Back</button></section>
+  <section id="p-controls" hidden><h2>Controls</h2><dl class="keys" id="keys"></dl><button id="m-guide" data-about="A picture of the controller with every button named.">Controller picture</button><button class="back">Back</button></section>
+  <footer><p id="about" aria-live="polite"></p><p id="legend"></p></footer>
+</main>
+
+<section id="guide" class="panel" data-try hidden aria-label="Controller guide"><h2>Controller guide</h2><svg viewBox="0 -32 960 444" role="img" aria-label="A controller with every control named"></svg><dl class="keys"></dl><p class="said" aria-live="polite"></p><button>Close</button></section>
+<div id="near" hidden aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<div id="veil"></div><div id="cues" aria-live="assertive"><div hidden><i><u></u><b></b></i><span></span></div><div hidden><i><u></u><b></b></i><span></span></div></div><div id="rank"></div>
+<p id="slate"></p><section id="sheet" class="panel" hidden><h2></h2><p></p><dl></dl><div class="acts"></div><p class="pads" id="padhint2" hidden></p></section>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
