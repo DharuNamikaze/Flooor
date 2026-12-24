@@ -37,7 +37,7 @@ C changes the camera (chase, ceiling, first person), Esc pauses, F is full scree
     npm run test:more  # death scenes, first person and double jump
     npm run build    # writes dist/index.html
 
-Needs Node 22.12 or newer. On Vercel it is a plain Vite project: build command `npm run build`, output folder `dist`, no settings or environment variables.
+Needs Node 22.12 or newer. On Vercel every push to `main` updates the site; `vercel.json` holds the build settings, and there are no environment variables.
 
 Known problem: `test/inside.mjs`, the last test, fails for the scene Wall slam. A foot can poke about 10 cm into the crumpled body.
 
